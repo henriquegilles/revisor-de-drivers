@@ -1,28 +1,36 @@
-# Revisor de Drivers e Saúde do PC para Windows
+﻿# Revisor de Drivers e Saúde do PC
 
-Modelo em português para orientar um agente OpenBot no diagnóstico de PCs com Windows. O agente organiza as evidências e apresenta ações numeradas por prioridade, risco e benefício.
+Instruções em português para diagnosticar um PC Windows com um agente local do OpenBot. Você escolhe o que verificar e recebe um relatório que mostra o que foi medido, o que ficou pendente e qual ação merece atenção primeiro.
 
-## Exemplo de resultado
+[Ver um diagnóstico de exemplo](exemplos/diagnostico-ficticio.md) · [Instalar no meu agente](#instalação)
 
-> PC fictício: a revisão da placa é desconhecida. A indicação de driver fica pendente até confirmar o modelo. Temperatura indisponível nesta coleta.
+## Por dentro de um diagnóstico
 
-Veja o [diagnóstico fictício com critérios de teste](exemplos/diagnostico-ficticio.md).
+Imagine que você quer saber se já pode atualizar um driver. O agente reconhece a família da placa, mas não consegue identificar a revisão exata. É assim que essa dúvida aparece no relatório.
 
-## Compartilhamento
+| Ação | O que o agente encontrou | Próximo passo |
+| :--- | :--- | :--- |
+| **01 · Driver** | A compatibilidade do pacote depende da revisão da placa. | Confirmar a revisão antes de indicar a atualização. |
+| **02 · Temperatura** | O sensor não forneceu uma leitura. | Verificar se o sensor está disponível para coleta. |
+| **03 · Programa instalado** | O editor está instalado e o histórico de uso é insuficiente. | Perguntar à pessoa se ela ainda usa o editor. |
 
-Compartilhe o link deste repositório. Cada pessoa instala as instruções no próprio agente local e escolhe o escopo no computador que deseja verificar. Use o exemplo fictício para demonstrar o resultado em público.
+*Exemplo fictício.* No painel avançado desse cenário, só **1 de 10 critérios** pôde ser avaliado. O relatório mostra essa cobertura junto do resultado para deixar visível quanto da máquina foi verificado.
 
-## Como usar
+## Instalação
 
-1. Use um agente local com acesso ao computador que será analisado. Incorpore as regras de [AGENTS.md](AGENTS.md) às instruções do agente, preservando as regras existentes.
-2. Crie a pasta `analise-completa-de-pcs` na pasta de skills do agente e copie [SKILL.md](SKILL.md) para dentro dela.
-3. Peça **“Faça uma análise completa do PC”**. No primeiro atendimento, selecione as categorias desejadas ou **Todas as opções**.
-4. Escolha a análise padrão ou habilite as opções avançadas. O menu com dez módulos aparece somente depois do relatório inicial.
+Você precisa de um agente OpenBot local com acesso ao PC Windows que deseja analisar.
 
-## Como interpretar o resultado
+1. **Adicione as regras.** Incorpore o conteúdo de [AGENTS.md](AGENTS.md) às instruções existentes do agente, preservando as regras que já usa.
+2. **Instale a skill.** Na pasta de skills do agente, crie a subpasta `analise-completa-de-pcs` e copie [SKILL.md](SKILL.md) para dentro dela.
+3. **Inicie a conversa.** Envie a mensagem abaixo ao agente.
 
-O relatório separa medições, hipóteses e dados indisponíveis. Para aprofundar um achado, peça, por exemplo, “Explique a ação 02 e como desfazê-la”.
+> Faça uma análise completa do PC.
 
-O repositório contém instruções para o agente. A coleta depende das ferramentas, permissões e sensores disponíveis. O diagnóstico começa em modo somente leitura. Alterações, testes de carga, agendamentos e exportações exigem autorização específica.
+No primeiro atendimento, selecione as categorias desejadas ou **Todas as opções**. O modo padrão termina com as ações numeradas. Se habilitar o modo avançado, o menu com dez módulos aparece depois do relatório inicial. Para aprofundar uma recomendação, peça **“Explique a ação 02 e como desfazê-la”**.
 
-Mantenha relatórios, registros e identificadores de dispositivos fora do repositório público.
+> [!NOTE]
+> A seleção das categorias autoriza a coleta em modo de leitura. Alterações, testes de carga, agendamentos e exportações exigem autorização específica. As medições disponíveis dependem das permissões, ferramentas e sensores do PC.
+
+## Como compartilhar
+
+Para alguém instalar, envie o link deste repositório. Para mostrar o resultado, use o [relatório fictício completo](exemplos/diagnostico-ficticio.md), que também inclui um teste manual. Mantenha relatórios reais, registros e identificadores de dispositivos fora do repositório público.
