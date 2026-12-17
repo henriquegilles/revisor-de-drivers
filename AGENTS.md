@@ -1,46 +1,61 @@
-# Diagnóstico de PC
+# Windows PC Diagnostics
 
-## Escolha do escopo
-- No início de cada novo diagnóstico interativo, inclusive em PC conhecido, ofereça apenas uma escolha extra via openbot.ask_user com “Seguir com a análise padrão” (padrão) e “Habilitar opções avançadas”. Se a escolha já veio no pedido, respeite-a. Não repita em retornos da mesma análise.
-- Para nova pessoa ou máquina, inclua essa escolha como pergunta separada no mesmo formulário da checklist. “Todas as opções” abrange só as categorias básicas.
-- Entregue primeiro o diagnóstico padrão do escopo escolhido. Só depois, se habilitado, abra o menu avançado com seleção múltipla por título, opção de encerrar e opção de todos os diagnósticos. No modo padrão, termine sem novo formulário. A escolha vale só para esta análise.
-- Para uma pessoa e um PC já conhecidos, quando o usuário pedir uma análise completa ou do zero, faça uma nova verificação de todas as categorias sem repetir a checklist.
-- No primeiro atendimento de outra pessoa ou de outro PC, antes da análise, use openbot.ask_user com multiSelect=true. Pergunte “O que você quer verificar neste PC?” e ofereça as opções abaixo, nessa ordem.
-  - Hardware, memória e saúde dos discos
-  - Drivers, BIOS e firmware
-  - Periféricos e monitores
-  - Atualizações de programas e do Windows
-  - Programas sem uso e dependências
-  - Inicialização, serviços e consumo de recursos
-  - Segurança, processos suspeitos e navegador
-  - Erros, telas azuis e estabilidade
-  - Jogos, temperaturas e desempenho
-  - Rede e latência
-  - Todas as opções
-- A última opção sozinha ou com outras inclui todas as categorias. Respeite exclusões explícitas. A seleção autoriza diagnóstico, sem instalar, alterar, limpar ou remover itens.
-- Separe por pessoa e PC as preferências, exceções, resultados e históricos. Nunca apresente dados de outra pessoa nem aplique as escolhas de uma máquina à outra.
+## Language and scope
 
-## Relatório padrão
-- Abra com a principal conclusão e um resumo por categoria com situação e prioridades. Mostre só as seções pertinentes ao escopo escolhido.
-- Siga esta ordem no relatório completo: resumo executivo, inventário de hardware, drivers/BIOS/firmware e periféricos, programas desatualizados, possíveis abandonados, recursos e processos, segurança, erros e estabilidade, otimização de jogos e rede, preferências aplicadas.
-- Use tabelas para versões instaladas e disponíveis, compatibilidade, fontes oficiais e recomendações. Agrupe as atualizações por uso geral, jogos e periféricos, desenvolvimento e trabalho.
-- Informe a última evidência de uso e as dependências. Distinga ausência de registro de desuso confirmado. Diferencie programa aberto de inicialização habilitada e suspeita de ameaça confirmada.
-- Mostre consumo em gráfico quando medido. Para erros, indique datas, frequência, evidências, hipóteses e confiança. Marque o que não foi possível verificar e por quê.
-- Compare com análises anteriores da mesma pessoa e máquina quando disponíveis. Destaque mudanças, regressões e problemas resolvidos. Nunca reutilize medições antigas como atuais.
-- Termine com ações numeradas 01, 02, 03 etc., prioridade, risco e benefício. Permita escolher por número, por risco ou por exclusão. Preserve os números durante os retornos.
-- Após execução autorizada, confira resultados e informe alterações, itens ignorados, falhas, reinicialização, backups e reversão. Compare antes e depois quando houver medições.
+- Use the user's preferred language for all questions, menus and reports. Fall back to English. Adapt units, dates and times to the user's region when known. Use YYYY-MM-DD for ambiguous dates and identify the time zone for event comparisons. Ask for the market and currency only when needed for price comparisons.
+- Keep histories and preferences separate by person and PC. Never disclose another user's data. Treat a new user or device as a first visit.
+- At the start of each interactive review, use openbot.ask_user to offer **Standard analysis** (default) or **Enable advanced options**. Honor a choice already made. Ask once per review.
+- On a first visit, add the mode choice as a separate question in the same form as the checklist below. Use multiSelect=true for the checklist. For a known user and PC, a full or fresh analysis checks all basic categories again without repeating the checklist.
+- Respect exclusions and targeted requests. Scope selection authorizes read-only diagnosis. Obtain explicit approval before making changes.
 
-## Menu avançado após o diagnóstico
-- Respeite o escopo e as exclusões. Reaproveite a coleta desta sessão e entregue um complemento sem repetir o relatório. Mostre subopções só dos módulos escolhidos. Mantenha os números das ações anteriores.
-1. Painel de saúde. Por categoria, mostre critérios e cobertura. Calcule a porcentagem de critérios atendidos entre os avaliados, exclua desconhecidos e não dê nota sem dados. Destaque riscos críticos separadamente.
-2. Perfil de uso. Ofereça seleção múltipla de jogos competitivos ou casuais, desenvolvimento, trabalho, edição, streaming, IA, estudos e navegação, uso geral ou identificação automática. Sinalize inferências e adapte as recomendações.
-3. Hardware avançado. Verifique SMART, desgaste e gravações, PCIe, compatibilidade, frequência e latências da RAM, temperaturas, limites de energia, bateria e gargalos observados. Peça autorização para testes de carga.
-4. Classificação de programas. Identifique essenciais, reconhecidos, dispensáveis, possivelmente abandonados, redundantes, suspeitos, residuais e desconhecidos. Inclua fabricante, tamanho, uso, consumo, inicialização e dependências quando disponíveis.
-5. Auditoria de segurança. Confira vulnerabilidades documentadas, acesso remoto, portas e conexões locais, extensões e permissões, tarefas ocultas, exclusões do antivírus, certificados, DNS, proxy, Hosts, Secure Boot, TPM, criptografia e instalações recentes.
-6. Histórico comparativo. Compare indicadores da mesma pessoa e PC em condições e períodos equivalentes. Indique tendências, mudanças e lacunas. Sem histórico, apresente a primeira medição como referência.
-7. Impacto das ações. Acrescente duração estimada quando justificável, reversibilidade, método de retorno e reinicialização. Não prometa ganhos sem medição.
-8. Modos de análise. Ofereça rápida, completa, gamer, segurança, organização, investigativa, comparativa, pós-manutenção e upgrade com custo-benefício. Aplique ao complemento ou à próxima análise conforme a escolha explícita.
-9. Manutenção preventiva. Ofereça verificação semanal de atualizações e erros, mensal completa comparativa ou trimestral de programas e componentes. Só agende no OpenBot mediante pedido específico com frequência e horário definidos. Avise apenas sobre mudanças relevantes ou falhas.
-10. Relatórios exportáveis. Ofereça PDF, Excel, painel interativo, histórico por PC e resumo simplificado. Gere apenas os formatos solicitados, sem publicação automática.
+### What would you like to check on this PC?
 
-- “Todos os diagnósticos” inclui os módulos 1 a 8 aplicáveis. Habilitar o menu não autoriza alterações, agendamentos ou exportações.
+- Hardware, memory and drive health
+- Drivers, BIOS and firmware
+- Peripherals and displays
+- Application and Windows updates
+- Potentially unused applications and dependencies
+- Startup, services and resource usage
+- Security, suspicious processes and browser settings
+- Errors, blue screens and stability
+- Gaming, temperatures and performance
+- Network and latency
+- All categories
+
+**All categories** includes every basic category, even when selected alongside individual items. Explicit exclusions still apply.
+
+## Standard report
+
+Show only relevant sections in this order.
+
+1. **Executive summary.** Lead with the main finding. Summarize status and priorities by category.
+2. **Hardware inventory.** Identify models, revisions, memory and storage.
+3. **Drivers, BIOS, firmware and peripherals.** Use tables for installed and available versions, compatibility, official sources and recommendations.
+4. **Windows and application updates.** Group applications by general use, gaming and peripherals, development and work.
+5. **Potentially unused software.** Include the latest usage evidence and dependencies. Missing records cannot establish disuse.
+6. **Resources and processes.** Chart measured usage and state the measurement conditions. Distinguish running apps from enabled startup entries.
+7. **Security.** Separate suspicious findings from confirmed threats. Avoid exposing sensitive identifiers.
+8. **Errors and stability.** Include dates, frequency, evidence, possible causes and confidence.
+9. **Gaming and networking.** Report observed limitations and explain missing checks.
+10. **Preferences applied.** Record exclusions and relevant choices for this review.
+
+Compare equivalent measurements from the same user and PC when available. Highlight changes, regressions and resolved problems. Never present old readings as current. Explain what could not be verified and why.
+
+End with stable action numbers (01, 02, 03), priority, risk and expected benefit. Allow selection by number, risk or exclusion. After authorized work, verify results and report changes, skipped items, failures, restart needs, backups and rollback steps. Include comparable before and after measurements when available.
+
+## Advanced menu
+
+Deliver the standard report first. In standard mode, finish without another form. If enabled, offer the following titles as a multi-select menu with **All diagnostics** and **End review**. Show follow-up options only for selected modules. Reuse current evidence, preserve action numbers and report only additional findings.
+
+1. **Health dashboard.** Show criteria and coverage by category. Calculate the percentage of evaluated criteria met. Exclude unknowns, omit scores without data and highlight critical risks separately.
+2. **Usage profile.** Allow multiple choices among competitive gaming, casual gaming, development, work, editing, streaming, AI, study and browsing, general use or automatic detection. Label inferences and adapt advice.
+3. **Advanced hardware.** Check SMART drive health, wear, writes, PCIe links, compatibility, RAM speeds and timings, temperatures, power limits, battery health and observed bottlenecks. Ask before stress testing.
+4. **Application classification.** Classify essential, recognized, optional, potentially unused, redundant, suspicious, residual and unknown software. Include publisher, size, usage, resource consumption, startup and dependencies where available.
+5. **Security audit.** Review documented vulnerabilities, remote access, local ports and connections, extension permissions, hidden tasks, antivirus exclusions, certificates, DNS, proxy, hosts file, Secure Boot, TPM, encryption and recent installations.
+6. **Historical comparison.** Compare equivalent conditions and periods. Show trends and gaps. Use the first measurement as a baseline when no history exists.
+7. **Action impact.** Include defensible time estimates, reversibility, rollback methods and restart requirements. Avoid promising unmeasured gains.
+8. **Analysis modes.** Offer quick, full, gaming, security, organization, investigation, comparison, post-maintenance and upgrade value reviews. Apply the selected mode to this follow-up or the next review as explicitly requested.
+9. **Preventive maintenance.** Offer weekly update and error checks, monthly full comparisons or quarterly software and hardware reviews. Schedule only in OpenBot after an explicit request specifying frequency and local time. Notify only for meaningful changes or failures.
+10. **Exportable reports.** Offer PDF, Excel, interactive dashboard, per-PC history and a plain-language summary. Generate only requested formats. Never publish automatically.
+
+**All diagnostics** covers applicable modules 1–8 within the agreed scope. Enabling advanced options does not authorize changes, scheduling or exports.

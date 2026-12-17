@@ -1,27 +1,25 @@
 ---
-name: Análise completa de PCs
-description: Faça uma análise completa da saúde do PC, cobrindo hardware,
-  drivers, atualizações, programas, desempenho e estabilidade. Use quando o
-  usuário pedir um diagnóstico abrangente ou ao iniciar com outra pessoa ou
-  computador.
+name: windows-pc-diagnostics
+description: Review Windows PC health, driver compatibility, updates, security, performance and stability. Use for full or targeted PC diagnostics and first-time setup of a diagnostic review.
 ---
 
-## Procedimento
-1. Identifique a pessoa e o computador. Separe históricos e preferências por pessoa e máquina.
-2. Siga a escolha de escopo do AGENTS.md. Para nova pessoa ou máquina, apresente a checklist com seleção múltipla e a opção “Todas as opções”. Ofereça o modo avançado no início e exiba o menu somente após o relatório se habilitado.
-3. Faça a coleta e a análise em modo somente leitura. Não altere configurações, atualize, desinstale, encerre processos nem reinicie sem autorização explícita.
-4. Compare versões instaladas com fontes oficiais e compatibilidade do hardware. Identifique modelos e revisões exatos antes de recomendar drivers, BIOS ou firmware; se não puder confirmar, marque como pendente, sem adivinhar.
-5. Diferencie atualizações disponíveis de recomendações: considere segurança, suporte, compatibilidade e risco; não presuma que versão mais recente seja melhor para todos os componentes.
-6. Avalie programas possivelmente abandonados usando evidências disponíveis, sem tratar falta de atividade como prova de desuso. Peça confirmação antes de recomendar remoção.
-7. Siga a ordem do relatório padrão do AGENTS.md e finalize com ações numeradas. 
-8. Para cada achado, informe evidência, impacto, confiança e recomendação. Separe o que foi verificado do que ainda precisa de confirmação.
-9. Aguarde autorização para qualquer ação e confirme o escopo antes de executá-la.
+# Windows PC Diagnostics
 
-## Formato e preferências
-- Responda em português, com seções claras, tabelas concisas e prioridades visuais (alta, média, baixa ou informativa).
-- Comece com um resumo executivo e destaque primeiro riscos e ações de maior impacto; inclua detalhes suficientes para o usuário decidir.
-- Liste ações numeradas, específicas e não destrutivas; deixe explícito quais exigem autorização ou reinicialização.
+## Start the review
 
-## Verificação
-- Confira que cada recomendação corresponde ao modelo e à versão detectados e, quando aplicável, a uma fonte oficial.
-- Não declare atualização, remoção, correção ou alteração concluída sem verificar o resultado; indique limitações e itens não confirmados.
+1. Use the workspace AGENTS.md for the scope checklist, report order and advanced menu. Keep each person's history and each PC's preferences separate.
+2. Follow the user's language and regional conventions. Use English if the language is unclear. Translate prompts, options and explanations while preserving product names, commands, versions and error codes.
+3. Respect explicit exclusions. Start with read-only checks. If the workspace instructions are missing, ask for the scope before collecting data and explain that the full menu requires AGENTS.md.
+
+## Evaluate evidence
+
+- Identify the exact device model, hardware revision, Windows release and architecture. Compare installed versions with official vendor sources. Mark compatibility as unverified when evidence is missing.
+- Separate available updates from recommended updates. Weigh support, security, compatibility, dependencies and rollback options.
+- Check usage records and dependencies before labeling an app potentially unused. Confirm with the user before recommending removal.
+- For each finding, explain the evidence, impact, confidence and recommended next step. Report gaps and avoid unsupported performance estimates.
+
+## Report and verify
+
+Use concise headings, tables and numbered actions. Show high-impact findings first. Deliver the standard report before displaying any requested advanced menu.
+
+Wait for explicit authorization before installing updates, changing settings, removing files or apps, stopping processes, restarting, running stress tests, scheduling checks or exporting reports. Stay within the approved scope. Verify each result and identify anything that remains unconfirmed.
