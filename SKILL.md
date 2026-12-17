@@ -15,7 +15,7 @@ description: Faça uma análise completa da saúde do PC, cobrindo hardware,
 6. Avalie programas possivelmente abandonados usando evidências disponíveis, sem tratar falta de atividade como prova de desuso. Peça confirmação antes de recomendar remoção.
 7. Siga a ordem do relatório padrão do AGENTS.md e finalize com ações numeradas. 
 8. Para cada achado, informe evidência, impacto, confiança e recomendação. Separe o que foi verificado do que ainda precisa de confirmação.
-9. Aguarde autorização para qualquer ação e confirme o escopo antes de executá-la.
+9. A escolha do escopo já autoriza a coleta somente leitura nas categorias selecionadas. Peça autorização específica antes de alterações, testes de carga, agendamentos ou exportações.
 
 ## Formato e preferências
 - Responda em português, com seções claras, tabelas concisas e prioridades visuais (alta, média, baixa ou informativa).

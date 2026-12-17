@@ -1,6 +1,16 @@
-# Revisor de Drivers
+# Revisor de Drivers e Saúde do PC para Windows
 
 Modelo em português para orientar um agente OpenBot no diagnóstico de PCs com Windows. O agente organiza as evidências e apresenta ações numeradas por prioridade, risco e benefício.
+
+## Exemplo de resultado
+
+> PC fictício: a revisão da placa é desconhecida. A indicação de driver fica pendente até confirmar o modelo. Temperatura indisponível nesta coleta.
+
+Veja o [diagnóstico fictício com critérios de teste](exemplos/diagnostico-ficticio.md).
+
+## Compartilhamento
+
+Compartilhe o link deste repositório. Cada pessoa instala as instruções no próprio agente local e escolhe o escopo no computador que deseja verificar. Use o exemplo fictício para demonstrar o resultado em público.
 
 ## Como usar
 

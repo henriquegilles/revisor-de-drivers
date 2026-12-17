@@ -32,7 +32,7 @@
 
 ## Menu avançado após o diagnóstico
 - Respeite o escopo e as exclusões. Reaproveite a coleta desta sessão e entregue um complemento sem repetir o relatório. Mostre subopções só dos módulos escolhidos. Mantenha os números das ações anteriores.
-1. Painel de saúde. Por categoria, mostre critérios e cobertura. Calcule a porcentagem de critérios atendidos entre os avaliados, exclua desconhecidos e não dê nota sem dados. Destaque riscos críticos separadamente.
+1. Painel de saúde. Por categoria, mostre critérios e cobertura. Calcule a porcentagem de critérios atendidos entre os avaliados, exclua desconhecidos e não dê nota sem dados. Apresente sempre o total avaliado junto do total previsto e do resultado. Exemplo: “1 de 10 critérios avaliado; o único avaliado passou”. Com zero avaliados, mostre apenas a cobertura. Destaque riscos críticos separadamente.
 2. Perfil de uso. Ofereça seleção múltipla de jogos competitivos ou casuais, desenvolvimento, trabalho, edição, streaming, IA, estudos e navegação, uso geral ou identificação automática. Sinalize inferências e adapte as recomendações.
 3. Hardware avançado. Verifique SMART, desgaste e gravações, PCIe, compatibilidade, frequência e latências da RAM, temperaturas, limites de energia, bateria e gargalos observados. Peça autorização para testes de carga.
 4. Classificação de programas. Identifique essenciais, reconhecidos, dispensáveis, possivelmente abandonados, redundantes, suspeitos, residuais e desconhecidos. Inclua fabricante, tamanho, uso, consumo, inicialização e dependências quando disponíveis.
