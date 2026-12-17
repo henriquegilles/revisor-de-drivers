@@ -1,66 +1,68 @@
-![Revisor de Drivers para Windows com OpenBot](docs/capa.svg)
+﻿**English** · [Português (Brasil)](README.pt-BR.md)
 
-# Diagnóstico de saúde do PC
+![Driver Health Check for Windows with OpenBot](docs/cover.svg)
 
-Instruções em português para diagnosticar um PC Windows com um agente local do OpenBot. Você escolhe o que verificar e recebe um relatório que mostra o que foi medido, o que ficou pendente e qual ação merece atenção primeiro.
+# Windows PC health check
 
-[Ver um diagnóstico de exemplo](exemplos/diagnostico-ficticio.md) · [Instalar no meu agente](#instalação)
+Use a local OpenBot agent to investigate a Windows PC. Choose what to check and get a report showing the evidence, what is still unknown and which action to take first.
 
-## Por dentro de um diagnóstico
+[See a sample report](#inside-a-diagnosis) · [Set up your agent](#installation)
 
-Imagine que você quer saber se já pode atualizar um driver. O agente reconhece a família da placa, mas não consegue identificar a revisão exata. É assim que essa dúvida aparece no relatório.
+## Inside a diagnosis
 
-| Ação | O que o agente encontrou | Próximo passo |
-| :--- | :--- | :--- |
-| **01 · Driver** | A compatibilidade do pacote depende da revisão da placa. | Confirmar a revisão antes de indicar a atualização. |
-| **02 · Temperatura** | O sensor não forneceu uma leitura. | Verificar se o sensor está disponível para coleta. |
-| **03 · Programa instalado** | O editor está instalado e o histórico de uso é insuficiente. | Perguntar à pessoa se ela ainda usa o editor. |
+Suppose a device starts failing after an update. The agent identifies the board family, but the exact hardware revision is unknown. Here is how that uncertainty appears in a fictional report.
 
-*Exemplo fictício.* No painel avançado desse cenário, só **1 de 10 critérios** pôde ser avaliado. O relatório mostra essa cobertura junto do resultado para deixar visível quanto da máquina foi verificado.
+| Action | Finding | Next step |
+| --- | --- | --- |
+| **01 · Driver** | Package compatibility depends on the board revision. | Confirm the revision before recommending an update. |
+| **02 · Temperature** | The sensor returned no reading. | Check whether the sensor is available to the agent. |
+| **03 · Installed software** | An editor is installed, but its usage history is incomplete. | Ask whether the person still uses it. |
 
-## O que dá para investigar
+**Coverage matters.** In this example, only one of ten hardware checks could be evaluated. It passed. The report includes both counts so you can see how much of the machine was actually checked.
 
-| Quando você percebe… | O que vale verificar |
+## What can I investigate?
+
+| Symptom | What to check |
 | --- | --- |
-| O PC demora para iniciar | Programas de inicialização, serviços e consumo de recursos. |
-| Um periférico falha após uma atualização | Modelo, revisão do hardware, driver instalado e compatibilidade informada pelo fabricante. |
-| Um jogo começa a travar | Memória, temperaturas disponíveis e registros de erro no período das travadas. |
-| A conexão oscila | Rede e latência medidas durante a análise. |
+| Slow startup | Startup apps, services and resource usage. |
+| A peripheral fails after an update | Device model, hardware revision, installed driver and manufacturer compatibility information. |
+| A game starts freezing | Memory, available temperature readings and errors recorded around the freezes. |
+| An unstable connection | Network conditions and latency measured during the session. |
 
 <details>
-<summary><strong>O que muda no modo avançado?</strong></summary>
+<summary><strong>What does advanced mode add?</strong></summary>
 
-Depois do relatório inicial, você pode aprofundar apenas os módulos que fazem sentido para o caso.
+After the initial report, select the modules that fit your case.
 
-- **Entender a máquina** — painel de saúde, perfil de uso, hardware avançado e classificação de programas.
-- **Investigar um problema** — auditoria de segurança, histórico comparativo, impacto das ações e modos de análise.
-- **Acompanhar depois** — manutenção preventiva sob agendamento e exportação de relatórios mediante pedido específico.
+- **Understand the PC.** Review the health dashboard, usage profile, hardware details and software classifications.
+- **Investigate a problem.** Explore security findings, compare previous reports, estimate the impact of actions or choose a specialized analysis mode.
+- **Follow up.** Request scheduled maintenance or export a report in the format you need.
 
 </details>
 
-## Instalação
+## Installation
 
-Você precisa de um agente OpenBot local com acesso ao PC Windows que deseja analisar.
+You need a local OpenBot agent with access to the Windows PC you want to check. The agent instruction files are written in Portuguese.
 
-1. **Adicione as regras.** Incorpore o conteúdo de [AGENTS.md](AGENTS.md) às instruções existentes do agente, preservando as regras que já usa.
-2. **Instale a skill.** Na pasta de skills do agente, crie a subpasta `analise-completa-de-pcs` e copie [SKILL.md](SKILL.md) para dentro dela.
-3. **Inicie a conversa.** Envie a mensagem abaixo ao agente.
+1. **Add the rules.** Incorporate [AGENTS.md](AGENTS.md) into the agent’s existing instructions, preserving the rules already in use.
+2. **Install the skill.** In the agent’s skills directory, create a folder named `analise-completa-de-pcs` and copy [SKILL.md](SKILL.md) into it.
+3. **Start a conversation.** Ask the agent:
 
-> Faça uma análise completa do PC.
+> Run a full health check on this PC and give me the report in English.
 
-No primeiro atendimento, selecione as categorias desejadas ou **Todas as opções**. O modo padrão termina com as ações numeradas. Se habilitar o modo avançado, o menu com dez módulos aparece depois do relatório inicial. Para aprofundar uma recomendação, peça **“Explique a ação 02 e como desfazê-la”**.
+On the first visit, choose individual categories or all basic checks. Standard mode ends with numbered actions. If you enable advanced mode, the ten-module menu appears after the initial report. To explore a recommendation, ask “Explain action 02 and how I could undo it.”
 
 > [!NOTE]
-> A seleção das categorias autoriza a coleta em modo de leitura. Alterações, testes de carga, agendamentos e exportações exigem autorização específica. As medições disponíveis dependem das permissões, ferramentas e sensores do PC.
+> Choosing categories authorizes read-only collection within that scope. Changes, stress tests, scheduling and exports require specific permission. Available readings depend on the PC’s tools, permissions and sensors.
 
-## Experimente com dados fictícios
+## Try it with fictional data
 
-Abra o [cenário de teste](exemplos/diagnostico-ficticio.md), copie apenas o trecho **Cenário para teste manual** e envie ao agente com este pedido:
+Copy this prompt into the agent to try the report format:
 
-> Simule o diagnóstico usando somente este cenário, sem consultar o computador. Quais ações você recomenda e quais dados ficaram pendentes?
+> Simulate a diagnosis without inspecting the computer. The board family is known but its revision is unknown. The temperature sensor returned no reading. An installed editor has no recent usage record. Only one of ten hardware checks was evaluated, and it passed. What would you recommend and what remains unknown? Reply in English.
 
-Compare a resposta com o relatório esperado no mesmo arquivo. Observe se o agente preserva a incerteza sobre o driver e se informa quantos critérios de saúde conseguiu avaliar.
+Compare the result with the table above. The revision should remain pending, the temperature unknown and the editor’s usage unconfirmed. The dashboard should show how many checks were evaluated.
 
-## Como compartilhar
+## Sharing
 
-Para alguém instalar, envie o link deste repositório. Para mostrar o resultado, use o [relatório fictício completo](exemplos/diagnostico-ficticio.md), que também inclui um teste manual. Mantenha relatórios reais, registros e identificadores de dispositivos fora do repositório público.
+Share the repository link for installation, or use the fictional example above for a public demonstration. Keep real reports, logs and device identifiers out of the public repository.

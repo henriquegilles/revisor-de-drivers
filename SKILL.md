@@ -18,7 +18,7 @@ description: Faça uma análise completa da saúde do PC, cobrindo hardware,
 9. A escolha do escopo já autoriza a coleta somente leitura nas categorias selecionadas. Peça autorização específica antes de alterações, testes de carga, agendamentos ou exportações.
 
 ## Formato e preferências
-- Responda em português, com seções claras, tabelas concisas e prioridades visuais (alta, média, baixa ou informativa).
+- Responda no idioma solicitado pela pessoa ou no idioma da conversa, com seções claras, tabelas concisas e prioridades visuais (alta, média, baixa ou informativa).
 - Comece com um resumo executivo e destaque primeiro riscos e ações de maior impacto; inclua detalhes suficientes para o usuário decidir.
 - Liste ações numeradas, específicas e não destrutivas; deixe explícito quais exigem autorização ou reinicialização.
 
